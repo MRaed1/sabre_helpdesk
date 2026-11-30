@@ -5,10 +5,21 @@ app_description = "Sabre Helpdesk Workflow Managment"
 app_email = "m.raed@cx3.me"
 app_license = "mit"
 
-#sabre integration
+# sabre integration
 doc_events = {
     "Call Log": {
-        "after_insert": "sabre_helpdesk.api.telephony.on_call_log_created"
+        "after_insert": [
+            "sabre_helpdesk.api.telephony.on_call_log_created",
+            "sabre_helpdesk.call_duration.enqueue_call_duration",
+        ]
+    }
+}
+
+scheduler_events = {
+    "cron": {
+        "*/10 * * * *": [
+            "sabre_helpdesk.call_duration.sync_missing_call_durations",
+        ]
     }
 }
 
