@@ -274,34 +274,40 @@ fixtures = [
         "filters": [["name", "=", "Phone Call"]]
     },
     {
+        "doctype": "DocType",
+        "filters": [["name", "in", ["HD Issue Category"]]]
+    },
+    {
         "doctype": "Custom Field",
-        "filters": [["dt", "in", ["HD Ticket", "Task", "Contact", "HD Customer"]]]
+        "filters": [["dt", "in", ["HD Ticket", "Task", "Contact", "HD Customer", "Call Log"]]]
+    },
+    {
+        "doctype": "Property Setter",
+        "filters": [["doc_type", "in", ["HD Ticket", "Task", "Contact", "HD Customer", "Call Log"]]]
     },
     {
         "doctype": "Client Script",
-        "filters": [["name", "=", "HD Ticket - Create Task Button"]]
+        "filters": [["module", "=", "Sabre Helpdesk"]]
     },
     {
         "doctype": "Server Script",
-        "filters": [["name", "=", "HD Ticket - CRM Lookup & Routing"]]
-    },
-    {
-        "doctype": "Server Script",
-        "filters": [["name", "in", [
-            "Sabre HD - Agency Match",
-            "HD Ticket - Auto Assign & Log Handler",
-            "Auto Link Call Log to Ticket",
-            "Auto Link Ticket and Call Log",
-            "Git Name of Customer From Sabre Agency To Call log"
-        ]]]
+        "filters": [["module", "=", "Sabre Helpdesk"]]
     },
     {
         "doctype": "Workflow",
         "filters": [["name", "=", "HD Ticket Workflow"]]
     },
     {
+        "doctype": "HD Service Holiday List",
+        "filters": [["name", "=", "Default"]]
+    },
+    {
+        "doctype": "HD Service Level Agreement",
+        "filters": [["name", "=", "Default"]]
+    },
+    {
         "doctype": "Notification",
-        "filters": [["name", "=", "Send Auto Acknowledgment on New Ticket"]]
+        "filters": [["document_type", "=", "HD Ticket"]]
     },
     {
         "doctype": "Role",
@@ -311,24 +317,22 @@ fixtures = [
             "Support Team Supervisor",
             "Support Senior",
             "Support Associate",
-            "SLA Reports Viewer"
+            "Sabre CSM",
+            "Sabre CSM Supervisor",
+            "3CX Supervisor"
         ]]]
     },
     {
         "doctype": "Custom DocPerm",
-        "filters": [["parent", "in", ["HD Customer", "Contact"]]]
+        "filters": [["parent", "in", ["HD Customer", "Contact", "HD Ticket", "Task", "HD Team", "HD Issue Category"]]]
     },
     {
         "doctype": "Report",
-        "filters": [["name", "in", [
-            "SLA - Breached Tickets",
-            "SLA - Priority Summary",
-            "SLA - Agent Summary",
-            "SLA - Team Summary",
-            "SLA - Ticket Details",
-            "Call Log - Agent Summary",
-            "Call Log - Details"
-        ]]]
+        "filters": [["module", "=", "Sabre Helpdesk"]]
+    },
+    {
+        "doctype": "Dashboard Chart",
+        "filters": [["name", "in", ["Tickets by Source", "Tickets by Status"]]]
     },
     {
         "doctype": "Workspace",
