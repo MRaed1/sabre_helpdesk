@@ -45,6 +45,7 @@ scheduler_events = {
 # include js, css files in header of desk.html
 # app_include_css = "/assets/sabre_helpdesk/css/sabre_helpdesk.css"
 # app_include_js = "/assets/sabre_helpdesk/js/sabre_helpdesk.js"
+app_include_js = ["/assets/sabre_helpdesk/js/block_helpdesk_spa.js"]
 
 # include js, css files in header of web template
 # web_include_css = "/assets/sabre_helpdesk/css/sabre_helpdesk.css"
