@@ -1,0 +1,79 @@
+[
+ {
+  "apply_sla_for_resolution": 1,
+  "condition": null,
+  "condition_json": null,
+  "default_priority": "Medium",
+  "default_sla": 1,
+  "default_ticket_status": null,
+  "description": null,
+  "docstatus": 0,
+  "doctype": "HD Service Level Agreement",
+  "enabled": 1,
+  "end_date": null,
+  "holiday_list": "Default",
+  "modified": "2026-11-03 15:59:23.140679",
+  "name": "Default",
+  "priorities": [
+   {
+    "default_priority": 0,
+    "priority": "Low",
+    "resolution_time": 259200.0,
+    "response_time": 86400.0
+   },
+   {
+    "default_priority": 1,
+    "priority": "Medium",
+    "resolution_time": 86400.0,
+    "response_time": 28800.0
+   },
+   {
+    "default_priority": 0,
+    "priority": "High",
+    "resolution_time": 14400.0,
+    "response_time": 3600.0
+   },
+   {
+    "default_priority": 0,
+    "priority": "Urgent",
+    "resolution_time": 7200.0,
+    "response_time": 1800.0
+   }
+  ],
+  "service_level": "Default",
+  "start_date": null,
+  "support_and_resolution": [
+   {
+    "end_time": "22:00:00",
+    "start_time": "9:00:00",
+    "workday": "Saturday"
+   },
+   {
+    "end_time": "22:00:00",
+    "start_time": "9:00:00",
+    "workday": "Sunday"
+   },
+   {
+    "end_time": "22:00:00",
+    "start_time": "9:00:00",
+    "workday": "Monday"
+   },
+   {
+    "end_time": "22:00:00",
+    "start_time": "9:00:00",
+    "workday": "Tuesday"
+   },
+   {
+    "end_time": "22:00:00",
+    "start_time": "9:00:00",
+    "workday": "Wednesday"
+   },
+   {
+    "end_time": "22:00:00",
+    "start_time": "9:00:00",
+    "workday": "Thursday"
+   }
+  ],
+  "ticket_reopen_status": null
+ }
+]

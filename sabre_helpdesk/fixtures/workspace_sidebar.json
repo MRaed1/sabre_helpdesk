@@ -194,6 +194,23 @@
     "url": null
    },
    {
+    "child": 1,
+    "collapsible": 1,
+    "display_depends_on": null,
+    "filters": null,
+    "icon": "tickets",
+    "indent": 0,
+    "keep_closed": 0,
+    "label": "My Tickets",
+    "link_to": "My Ticket Performance",
+    "link_type": "Report",
+    "navigate_to_tab": null,
+    "route_options": null,
+    "show_arrow": 0,
+    "type": "Link",
+    "url": null
+   },
+   {
     "child": 0,
     "collapsible": 1,
     "display_depends_on": null,
@@ -245,7 +262,7 @@
     "url": null
    }
   ],
-  "modified": "2026-10-18 14:15:35.172991",
+  "modified": "2026-11-17 10:53:24.361231",
   "module": "Sabre Helpdesk",
   "module_onboarding": null,
   "name": "Sabre Support",

@@ -5,10 +5,21 @@ app_description = "Sabre Helpdesk Workflow Managment"
 app_email = "m.raed@cx3.me"
 app_license = "mit"
 
-#sabre integration
+# sabre integration
 doc_events = {
     "Call Log": {
-        "after_insert": "sabre_helpdesk.api.telephony.on_call_log_created"
+        "after_insert": [
+            "sabre_helpdesk.api.telephony.on_call_log_created",
+            "sabre_helpdesk.call_duration.enqueue_call_duration",
+        ]
+    }
+}
+
+scheduler_events = {
+    "cron": {
+        "*/10 * * * *": [
+            "sabre_helpdesk.call_duration.sync_missing_call_durations",
+        ]
     }
 }
 
@@ -34,6 +45,7 @@ doc_events = {
 # include js, css files in header of desk.html
 # app_include_css = "/assets/sabre_helpdesk/css/sabre_helpdesk.css"
 # app_include_js = "/assets/sabre_helpdesk/js/sabre_helpdesk.js"
+app_include_js = ["/assets/sabre_helpdesk/js/block_helpdesk_spa.js"]
 
 # include js, css files in header of web template
 # web_include_css = "/assets/sabre_helpdesk/css/sabre_helpdesk.css"
@@ -263,34 +275,40 @@ fixtures = [
         "filters": [["name", "=", "Phone Call"]]
     },
     {
+        "doctype": "DocType",
+        "filters": [["name", "in", ["HD Issue Category"]]]
+    },
+    {
         "doctype": "Custom Field",
-        "filters": [["dt", "in", ["HD Ticket", "Task", "Contact", "HD Customer"]]]
+        "filters": [["dt", "in", ["HD Ticket", "Task", "Contact", "HD Customer", "Call Log"]]]
+    },
+    {
+        "doctype": "Property Setter",
+        "filters": [["doc_type", "in", ["HD Ticket", "Task", "Contact", "HD Customer", "Call Log"]]]
     },
     {
         "doctype": "Client Script",
-        "filters": [["name", "=", "HD Ticket - Create Task Button"]]
+        "filters": [["module", "=", "Sabre Helpdesk"]]
     },
     {
         "doctype": "Server Script",
-        "filters": [["name", "=", "HD Ticket - CRM Lookup & Routing"]]
-    },
-    {
-        "doctype": "Server Script",
-        "filters": [["name", "in", [
-            "Sabre HD - Agency Match",
-            "HD Ticket - Auto Assign & Log Handler",
-            "Auto Link Call Log to Ticket",
-            "Auto Link Ticket and Call Log",
-            "Git Name of Customer From Sabre Agency To Call log"
-        ]]]
+        "filters": [["module", "=", "Sabre Helpdesk"]]
     },
     {
         "doctype": "Workflow",
         "filters": [["name", "=", "HD Ticket Workflow"]]
     },
     {
+        "doctype": "HD Service Holiday List",
+        "filters": [["name", "=", "Default"]]
+    },
+    {
+        "doctype": "HD Service Level Agreement",
+        "filters": [["name", "=", "Default"]]
+    },
+    {
         "doctype": "Notification",
-        "filters": [["name", "=", "Send Auto Acknowledgment on New Ticket"]]
+        "filters": [["document_type", "=", "HD Ticket"]]
     },
     {
         "doctype": "Role",
@@ -300,24 +318,22 @@ fixtures = [
             "Support Team Supervisor",
             "Support Senior",
             "Support Associate",
-            "SLA Reports Viewer"
+            "Sabre CSM",
+            "Sabre CSM Supervisor",
+            "3CX Supervisor"
         ]]]
     },
     {
         "doctype": "Custom DocPerm",
-        "filters": [["parent", "in", ["HD Customer", "Contact"]]]
+        "filters": [["parent", "in", ["HD Customer", "Contact", "HD Ticket", "Task", "HD Team", "HD Issue Category"]]]
     },
     {
         "doctype": "Report",
-        "filters": [["name", "in", [
-            "SLA - Breached Tickets",
-            "SLA - Priority Summary",
-            "SLA - Agent Summary",
-            "SLA - Team Summary",
-            "SLA - Ticket Details",
-            "Call Log - Agent Summary",
-            "Call Log - Details"
-        ]]]
+        "filters": [["module", "=", "Sabre Helpdesk"]]
+    },
+    {
+        "doctype": "Dashboard Chart",
+        "filters": [["name", "in", ["Tickets by Source", "Tickets by Status"]]]
     },
     {
         "doctype": "Workspace",
